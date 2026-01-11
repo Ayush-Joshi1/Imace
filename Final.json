@@ -1,0 +1,1146 @@
+{
+  "name": "Google",
+  "nodes": [
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"product_name\": \"Ultrabook Pro\",\n  \"quantity\": 1,\n  \"customer_name\": \"John Smith\",\n  \"shipping_address\": \"123 Automation Drive, Tech City, 54321\",\n  \"special_instructions\": \"Please include a note with 'Happy Birthday!' on it.\"\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -256,
+        944
+      ],
+      "id": "7423bc73-d889-4fe7-a383-612c3ad3731a",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo",
+          "mode": "list",
+          "cachedResultName": "Stock Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        736
+      ],
+      "id": "9c7d1cfd-5d51-4be6-a1ac-6376d1926fbb",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S4VjnIeFNbHTkJ6v",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo",
+          "mode": "list",
+          "cachedResultName": "Stock Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "QuantityInStock"
+          ],
+          "schema": [
+            {
+              "id": "ProductID",
+              "displayName": "ProductID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ProductName",
+              "displayName": "ProductName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "QuantityInStock",
+              "displayName": "QuantityInStock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "f_prn",
+              "displayName": "f_prn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        672
+      ],
+      "id": "7e393b95-99f7-459f-a095-0ccc001816a9",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S4VjnIeFNbHTkJ6v",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const firstItem = items[0].json;\n\nlet senderEmail = 'noreply@example.com';\n\nif (firstItem.fromEmail) {\n    senderEmail = firstItem.fromEmail;\n} else if (firstItem.from && Array.isArray(firstItem.from) && firstItem.from[0].address) {\n    senderEmail = firstItem.from[0].address;\n} else if (firstItem.from && typeof firstItem.from === 'string') {\n    const match = firstItem.from.match(/<(.+)>/);\n    if (match) senderEmail = match[1];\n} else if (firstItem.sender) {\n    senderEmail = firstItem.sender;\n}\n\nreturn [{ json: { ...firstItem, senderEmail } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        736,
+        880
+      ],
+      "id": "2ceb0c40-1e94-4cf5-aae3-e060d9fa7741",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all incoming items\nconst inputItems = $input.all();\nif (!inputItems.length) {\n  return [];\n}\n\nconst results = [];\n\n// Skip first row (start from row 2)\nfor (const item of inputItems) {\n  const data = item.json;\n\n  // Extract \"from\" safely\n  let fromAddress = null;\n  if (\n    data.from &&\n    Array.isArray(data.from) &&\n    data.from[0] &&\n    data.from[0].address\n  ) {\n    fromAddress = data.from[0].address;\n  }\n\n  // Build message\n  const message = `Hello ${data.customer_name}, Thank you for your order! We have received your request for ${data.quantity} units of the ${data.product_name}. Your order is now being processed and will be shipped to ${data.shipping_address}. If you have any questions, please reply to this email. Thanks, Your E-commerce Team`;\n\n  results.push({ json: { ...data, message, fromAddress } });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        672
+      ],
+      "id": "e81f77bf-61b3-4531-8c00-40f0a9ec6469",
+      "name": "Code in JavaScript1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst firstItem = items[0].json;\nlet senderEmail = \"\";\n\n// Case 1: 'from' is an array of objects\nif (\n  firstItem.from &&\n  Array.isArray(firstItem.from) &&\n  firstItem.from[0].address\n) {\n  senderEmail = firstItem.from[0].address;\n}\n// Case 2: 'from' is a string like \"Name <email@example.com>\"\nelse if (firstItem.from && typeof firstItem.from === \"string\") {\n  const match = firstItem.from.match(/<(.+)>/);\n  senderEmail = match ? match[1] : firstItem.from;\n}\n// Case 3: 'From' field from Gmail Trigger (raw string)\nelse if (firstItem.From && typeof firstItem.From === \"string\") {\n  const match = firstItem.From.match(/<(.+)>/);\n  senderEmail = match ? match[1] : firstItem.From;\n}\n\nreturn { senderEmail };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        736
+      ],
+      "id": "14d834a1-f824-451f-8565-719ce7d7994d",
+      "name": "Precode Javascript"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Instructions:\n1. Ignore any HTML tags and extra formatting. Extract the **actual text content**.\n2. Extract the following information and return a JSON object with a single key \"output\":\n   - product_name\n   - quantity\n   - customer_name\n   - shipping_address\n   - special_instructions\n3. If any field is missing, use \"N/A\" for text fields and 0 for quantity.\n4. Return **only the JSON object**, nothing else.\n\nText to analyze:\n{{ $('Gmail Trigger1').item.json.snippet }}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -320,
+        736
+      ],
+      "id": "6dbd91d9-fe79-49c1-aff2-24834eb7ae5d",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"parameters\": {\n    \"keepOnlySet\": false,\n    \"values\": {\n      \"string\": [\n        {\n          \"name\": \"senderEmail\",\n          \"value\": \"={{ $node[\\\"Precode Javascript\\\"].json.senderEmail }}\"\n        }\n      ]\n    },\n    \"options\": {}\n  },\n  \"name\": \"Attach senderEmail (success)\",\n  \"type\": \"n8n-nodes-base.set\",\n  \"typeVersion\": 3.4,\n  \"position\": [\n    860,\n    340\n  ],\n  \"id\": \"attach-sender-success\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        512
+      ],
+      "id": "c25f494e-be15-439b-8554-caec672ee313",
+      "name": "true set"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"parameters\": {\n    \"keepOnlySet\": false,\n    \"values\": {\n      \"string\": [\n        {\n          \"name\": \"senderEmail\",\n          \"value\": \"={{ $node['Precode Javascript'].json.senderEmail }}\"\n        }\n      ]\n    },\n    \"options\": {}\n  },\n  \"name\": \"Attach senderEmail (failure)\",\n  \"type\": \"n8n-nodes-base.set\",\n  \"typeVersion\": 3.4,\n  \"position\": [\n    860,\n    560\n  ],\n  \"id\": \"attach-sender-failure\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        928,
+        1072
+      ],
+      "id": "99598a9d-8db6-4bad-a5a1-e36b2550dc65",
+      "name": "false set"
+    },
+    {
+      "parameters": {
+        "jsCode": "const stock = $input.all().map((item) => item.json);\nconst orders = $(\"Basic LLM Chain\")\n  .all()\n  .map((item) => item.json);\n\nconst f_prn = stock.filter((stockItem) =>\n  orders.some(\n    (orderItem) => orderItem.output.product_name === stockItem.ProductName,\n  ),\n);\n\nreturn { f_prn };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        736
+      ],
+      "id": "00d3b94f-13e8-469f-9f87-d27ffea21135",
+      "name": "loop try",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yBy7ytVGCft-Wmelfkt_JoUjrYVFyhTIEnGa_RhDcqU",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yBy7ytVGCft-Wmelfkt_JoUjrYVFyhTIEnGa_RhDcqU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yBy7ytVGCft-Wmelfkt_JoUjrYVFyhTIEnGa_RhDcqU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Product ID": "={{ $json.f_prn[0].ProductID }}",
+            " Product Name": "={{ $json.f_prn[0].ProductName }}",
+            "Quantity": "={{ $json.f_prn[0].QuantityInStock }}",
+            "Name": "={{ $('Basic LLM Chain').first().json.output.customer_name }}",
+            "Shipping Address": "={{ $('Basic LLM Chain').first().json.output.shipping_address }}",
+            "Special Instruction": "={{ $('Basic LLM Chain').first().json.output.special_instructions }}",
+            "ORDER STATUS": "Accepted",
+            "Email": "={{ $('Gmail Trigger1').first().json.From }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Product Name",
+              "displayName": " Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product ID",
+              "displayName": "Product ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Shipping Address",
+              "displayName": "Shipping Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Special Instruction",
+              "displayName": "Special Instruction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ORDER STATUS",
+              "displayName": "ORDER STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        576,
+        416
+      ],
+      "id": "20435b7b-8334-41df-9868-40af78466803",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S4VjnIeFNbHTkJ6v",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yBy7ytVGCft-Wmelfkt_JoUjrYVFyhTIEnGa_RhDcqU",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yBy7ytVGCft-Wmelfkt_JoUjrYVFyhTIEnGa_RhDcqU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yBy7ytVGCft-Wmelfkt_JoUjrYVFyhTIEnGa_RhDcqU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Product ID": "-",
+            " Product Name": "Not in the Stock",
+            "Quantity": "-",
+            "Name": "={{ $('Basic LLM Chain').first().json.output.customer_name }}",
+            "Shipping Address": "={{ $('Basic LLM Chain').first().json.output.shipping_address }}",
+            "Special Instruction": "={{ $('Basic LLM Chain').first().json.output.special_instructions }}",
+            "ORDER STATUS": "Rejected",
+            "Email": "={{ $('Gmail Trigger1').first().json.From }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Product Name",
+              "displayName": " Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product ID",
+              "displayName": "Product ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Shipping Address",
+              "displayName": "Shipping Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Special Instruction",
+              "displayName": "Special Instruction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ORDER STATUS",
+              "displayName": "ORDER STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        976
+      ],
+      "id": "0a5b33a8-57ec-4330-931e-874e38617849",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S4VjnIeFNbHTkJ6v",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom"
+            }
+          ]
+        },
+        "filters": {
+          "q": "label:Sales_Order"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -704,
+        736
+      ],
+      "id": "b18a6630-9973-4ae8-a823-951d46419769",
+      "name": "Gmail Trigger1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "KQZK0FcbA9O7bmlR",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1978aa1b-1b83-4d12-b4e2-74a6ef511f18",
+              "leftValue": "={{ $('Basic LLM Chain').all()[0].json.output.product_name }}",
+              "rightValue": "={{ $json.f_prn[0].ProductName }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "36124061-4989-44a7-b963-d93e29b2ada6",
+              "leftValue": "={{ $item(0).$node[\"Basic LLM Chain\"].json.output.quantity }}",
+              "rightValue": "={{ $json.f_prn[0].QuantityInStock }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        736
+      ],
+      "id": "b1cc981c-4214-47a9-bf0d-04a229eee408",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $node['Precode Javascript'].json.senderEmail }}",
+        "subject": "=Order Confirmed:{{ $json.name }} ",
+        "message": "=Hello {{ $('Basic LLM Chain').all()[0].json.output.customer_name }}, Thank you for  your order of {{ $('Basic LLM Chain').all()[0].json.output.product_name }} ! We have received your request for {{ $('Basic LLM Chain').all()[0].json.output.quantity }}  units of the {{ $('Basic LLM Chain').all()[0].json.output.product_name }}  .Your order is now being processed .  If you have any questions, please reply to this email.  Thanks, Your E-commerce Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1200,
+        672
+      ],
+      "id": "63f253bc-b466-409a-a55d-68bce1ccc429",
+      "name": "Send a message2",
+      "webhookId": "b63db7b0-0c8c-4efd-b5cc-a28926b1ddf9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "KQZK0FcbA9O7bmlR",
+          "name": "Gmail account 3"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $node['Precode Javascript'].json.senderEmail }}",
+        "subject": "=Out of Stock:{{ $json.name }}",
+        "emailType": "text",
+        "message": "=Hello {{ $('Basic LLM Chain').all()[0].json.output.customer_name }},\n\nWe're writing to you regarding your recent order. \nUnfortunately, the item you requested, \"{{ $('Basic LLM Chain').all()[0].json.output.product_name }}\", is currently out of stock.\n\nWe sincerely apologize for any inconvenience this may cause. \nWe are working to restock this item as quickly as possible, and we will notify you as soon as it becomes available again. \n\nThank you for your understanding.  \n\nBest regards,  \nYour E-commerce Team\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1072,
+        880
+      ],
+      "id": "6094a3ce-4a0f-411e-ad4c-77c27a82efa7",
+      "name": "Send a message3",
+      "webhookId": "dc3ac29a-64af-444f-b505-a882a52a51e0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "KQZK0FcbA9O7bmlR",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Quotation",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        368
+      ],
+      "id": "362d1d9b-34fc-45a8-ba38-b6cc9a7c10d1",
+      "name": "Sticky Note",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "Main Workflow",
+        "height": 80,
+        "width": 176
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        48,
+        1120
+      ],
+      "id": "6b7b9dc2-e2ab-417e-b11a-6808f98f28dd",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "labelIds": [
+            "Label_4311019919013729436"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1088,
+        80
+      ],
+      "id": "f559c968-2e46-4e2f-9a10-b90bf250ee25",
+      "name": "Gmail Trigger2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "KQZK0FcbA9O7bmlR",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.snippet }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "product_name",
+              "description": "The name of the item or product the customer is asking about."
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "The number of units requested."
+            },
+            {
+              "name": "customer_name",
+              "description": "The name of the sender."
+            },
+            {
+              "name": "customer_email",
+              "description": "=The email address mentioned in the text, or the sender's email address: {{ $json.From }}"
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may omit the attribute's value or if a quantity isn't mentioned, return 1."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -880,
+        80
+      ],
+      "id": "0f0ed5e4-d29e-470e-ad92-9854a898a621",
+      "name": "Information Extractor1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6ad052e6-c47d-4998-b4f9-c3028c999dbb",
+              "leftValue": "={{ $node[\"Google Sheets1\"].json.ProductName }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -320,
+        80
+      ],
+      "id": "6891f335-139e-4f95-b73c-ddff7e1f3ece",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo",
+          "mode": "list",
+          "cachedResultName": "Stock Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LK8ZPSN_fSaJCEatC3o-nzFfbIKhK821hZZ-52Fm_Zo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ProductName",
+              "lookupValue": "={{ $json.output.product_name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -528,
+        80
+      ],
+      "id": "17338518-6951-4408-86d0-3649228cfdcb",
+      "name": "Google Sheets1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S4VjnIeFNbHTkJ6v",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Information Extractor1').item.json.output.customer_email }}",
+        "subject": "Quotation",
+        "message": "=Hi {{ $('Information Extractor1').item.json.output.customer_name }},\n\nThank you for your inquiry regarding {{ $('Information Extractor1').item.json.output.product_name }}.\n\nHere is your formal quotation:\n------------------------------------------\nProduct: {{ $('Google Sheets1').item.json.ProductName }}\nUnit Price: {{ $('Google Sheets1').item.json[\"Price\"] }}\nQuantity: {{ $('Information Extractor1').item.json.output.quantity }}\n\nTotal Amount: ${{ (parseFloat($('Google Sheets1').item.json[\"Price\"].toString().replace(/[^\\d.]/g, '')) * Number($('Information Extractor1').item.json.output.quantity || 1)).toFixed(2) }}\n------------------------------------------\n\nAvailability: {{ $('Google Sheets1').item.json.QuantityInStock }} units in stock.\n\nBest regards,\nAutomated Sales System",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "d282e692-5a18-4152-bb3d-eb0457be5770",
+      "name": "Send a message4",
+      "webhookId": "ca215b33-8de6-4f6d-b3cb-b36e74b66763",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "KQZK0FcbA9O7bmlR",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Information Extractor1').item.json.output.customer_email }}",
+        "subject": "=Regarding your inquiry: {{ $('Information Extractor1').item.json.output.product_name }}",
+        "message": "=Hi {{ $('Information Extractor1').item.json.output.customer_name }},  Thank you for reaching out! We received your request for a quote on '{{ $('Information Extractor1').item.json.output.product_name }}'.  Unfortunately, we couldn't find an exact match for this item in our current catalog. Could you please double-check the product name or provide a model number?  Alternatively, reply to this email and one of our team members will assist you manually.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -112,
+        176
+      ],
+      "id": "5d0e6a5b-195d-4e53-937f-de71d8be3a74",
+      "name": "Send a message5",
+      "webhookId": "8090ddea-de1f-4fc3-9eba-fc9446ea5e46",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "KQZK0FcbA9O7bmlR",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        272
+      ],
+      "id": "9d6ca90c-00d6-404b-aa4b-9e63da6e32c0",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "X2ONeB3CmbrtNl3c",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        944
+      ],
+      "id": "041ff1ec-65fa-438d-8e3e-77de9d903292",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "X2ONeB3CmbrtNl3c",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        1104
+      ],
+      "id": "9cf2c6a0-402a-4a34-acc7-05b0dfd67498",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "X2ONeB3CmbrtNl3c",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "loop try",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "false set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "true set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Precode Javascript": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "true set": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "false set": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "loop try": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Precode Javascript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger2": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor1": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "d40710f3-f15b-4d67-8745-9bd07d1f3995",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7daf81d9c47fdcf332e001b3c863e43aee58135b20b9f9ef4589b6aa0ce45d00"
+  },
+  "id": "Gb0M9yqUJ7_R3VTh4Jybw",
+  "tags": []
+}
